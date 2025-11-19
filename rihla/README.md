@@ -1,36 +1,188 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🇲🇦 Rihla - Your Authentic Moroccan Journey
 
-## Getting Started
+A premium marketplace platform connecting travelers with verified local tourism providers across Morocco. Built with Next.js 14, TypeScript, Tailwind CSS, and MongoDB.
 
-First, run the development server:
+## 🌟 Project Vision
 
+Rihla is the first platform specializing in authentic, premium, and sustainable tourism experiences in Morocco. We connect international travelers seeking immersive experiences with verified local providers: riads, guides, activities, transport, and cultural experiences.
+
+## ✨ Key Features
+
+### For Travelers
+- **Advanced Search Engine** - Find experiences by city, theme, budget, language, and sustainability
+- **Smart Recommendations** - AI-powered personalized suggestions
+- **Custom Itineraries** - AI-generated multi-day travel plans
+- **Real-time Chat** - Communicate with providers with automatic translation
+- **Secure Booking** - Integrated payment system with Stripe
+- **Reviews & Ratings** - Verified reviews from real bookings
+- **Multi-language Support** - FR, EN, AR, ES, DE
+
+### For Providers
+- **KYC Verification** - Secure identity and license verification
+- **Dashboard** - Manage offers, calendar, and bookings
+- **Analytics** - Track views, conversion rates, and revenue
+- **Messaging** - Direct communication with travelers
+- **Multiple Offer Types** - Accommodations, activities, transport, circuits, experiences
+
+### Technology Highlights
+- 🎨 **Morocco-Inspired Design System** - Custom Tailwind config with authentic color palette
+- 🌍 **Internationalization** - Full i18n support with RTL for Arabic
+- 📱 **PWA-Ready** - Mobile-first progressive web app
+- 🤖 **AI Integration** - Chatbot, recommendations, itinerary generation
+- 🗺️ **Interactive Maps** - Mapbox integration for location-based search
+- 🔒 **GDPR Compliant** - Full data protection and privacy controls
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- MongoDB database
+- npm or yarn
+
+### Installation
+
+1. **Install dependencies**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Set up environment variables**
+```bash
+cp .env.local.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `.env.local` and add your configuration:
+- MongoDB connection string
+- NextAuth secrets
+- Stripe keys
+- Mapbox token
+- AI API keys (OpenAI, etc.)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Run the development server**
+```bash
+npm run dev
+```
 
-## Learn More
+Open [http://localhost:3000](http://localhost:3000) to see the application.
 
-To learn more about Next.js, take a look at the following resources:
+## 📁 Project Structure
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```
+rihla/
+├── app/                    # Next.js App Router pages
+│   ├── page.tsx           # Homepage
+│   ├── search/            # Search & listings
+│   ├── onboarding/        # User onboarding flow
+│   ├── offers/[slug]/     # Offer detail pages
+│   ├── dashboard/         # User dashboards
+│   └── api/               # API routes
+├── components/            # React components
+│   ├── ui/               # Reusable UI components
+│   ├── layout/           # Layout components
+│   ├── search/           # Search-related components
+│   ├── booking/          # Booking flow components
+│   └── dashboard/        # Dashboard components
+├── lib/                  # Utility libraries
+│   ├── db/              # Database connections
+│   ├── auth/            # Authentication
+│   ├── api/             # API clients
+│   └── utils/           # Helper functions
+├── models/               # MongoDB models
+├── services/             # Business logic services
+├── types/                # TypeScript type definitions
+└── public/              # Static assets
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🎨 Design System
 
-## Deploy on Vercel
+### Color Palette
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Primary (Terracotta/Orange)** - Inspired by Moroccan architecture
+- Main: `#ee751d`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Secondary (Blue)** - Mediterranean & Atlas sky
+- Main: `#0ea5e9`
+
+**Sahara (Desert Sands)**
+- Main: `#be934f`
+
+**Atlas (Mountain Blues)**
+- Main: `#4e80a0`
+
+### Typography
+- **Display Font**: Playfair Display (elegant, heritage)
+- **Body Font**: Inter (modern, readable)
+- **Arabic Font**: Cairo (optimized for Arabic script)
+
+## 🗄️ Database Schema
+
+### Main Collections
+- **Users** - Travelers, providers, admins
+- **Offers** - Tourism experiences and services
+- **Bookings** - Reservation records
+- **Reviews** - Ratings and feedback
+- **Messages** - Chat conversations
+- **Itineraries** - AI-generated travel plans
+
+See detailed schemas in `/models` directory.
+
+## 🤖 AI Features
+
+### 1. Recommendations Engine
+- Content-based filtering (similar offers)
+- Collaborative filtering (user preferences)
+- Real-time personalization
+
+### 2. Itinerary Generator
+- Input: duration, budget, interests, cities
+- Output: Day-by-day optimized travel plan
+- Integration with LLM (GPT-4/Claude)
+
+### 3. Multilingual Chatbot
+- Specialized in Morocco tourism
+- Auto-translation FR/EN/AR/ES/DE
+- Escalation to human support
+
+## 🌐 Internationalization
+
+Supported languages:
+- 🇫🇷 French
+- 🇬🇧 English  
+- 🇸🇦 Arabic (with RTL support)
+- 🇪🇸 Spanish
+- 🇩🇪 German
+
+## 🗺️ Roadmap
+
+### V1 (MVP) - Months 1-3
+- [x] Core platform architecture
+- [x] Search and booking flow
+- [x] Provider onboarding
+- [x] Basic recommendations
+- [ ] Payment integration
+- [ ] KYC verification
+- [ ] Review system
+
+### V1.5 - Months 4-6
+- [ ] AI itinerary generator
+- [ ] Advanced recommendations
+- [ ] Mobile app (React Native)
+- [ ] B2B agency portal
+- [ ] Premium services
+
+### V2 - Months 7-12
+- [ ] NFT certificates
+- [ ] Computer vision
+- [ ] AR experiences
+- [ ] Blockchain loyalty
+- [ ] Expansion to other countries
+
+## 📄 Documentation
+
+For complete product strategy, design, and technical specifications, see:
+- `01_PRODUCT_VISION_STRATEGY.md` - Product vision, personas, roadmap
+- Additional documentation files for UX/UI, architecture, AI/ML, and marketing
+
+---
+
+**Built with ❤️ for authentic Moroccan experiences**
