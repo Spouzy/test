@@ -1,0 +1,98 @@
+import type { Config } from "tailwindcss";
+
+export default {
+  content: [
+    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        // Morocco-inspired palette
+        primary: {
+          50: '#fef6ee',
+          100: '#fdecd6',
+          200: '#fad5ac',
+          300: '#f6b878',
+          400: '#f19142',
+          500: '#ee751d',
+          600: '#df5a13',
+          700: '#b94412',
+          800: '#933616',
+          900: '#762f15',
+          950: '#401509',
+        },
+        secondary: {
+          50: '#f0f9ff',
+          100: '#e0f2fe',
+          200: '#bae6fd',
+          300: '#7dd3fc',
+          400: '#38bdf8',
+          500: '#0ea5e9',
+          600: '#0284c7',
+          700: '#0369a1',
+          800: '#075985',
+          900: '#0c4a6e',
+          950: '#082f49',
+        },
+        accent: {
+          50: '#fefce8',
+          100: '#fef9c3',
+          200: '#fef08a',
+          300: '#fde047',
+          400: '#facc15',
+          500: '#eab308',
+          600: '#ca8a04',
+          700: '#a16207',
+          800: '#854d0e',
+          900: '#713f12',
+          950: '#422006',
+        },
+        sahara: {
+          50: '#faf8f3',
+          100: '#f4efe3',
+          200: '#e8ddc5',
+          300: '#d9c6a0',
+          400: '#c9a970',
+          500: '#be934f',
+          600: '#b08143',
+          700: '#926839',
+          800: '#785633',
+          900: '#62472c',
+          950: '#352417',
+        },
+        atlas: {
+          50: '#f4f7f9',
+          100: '#e9eef2',
+          200: '#cddce6',
+          300: '#a1bed1',
+          400: '#6e9cb8',
+          500: '#4e80a0',
+          600: '#3d6586',
+          700: '#33526d',
+          800: '#2d465b',
+          900: '#2a3c4d',
+          950: '#1b2833',
+        },
+      },
+      fontFamily: {
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-playfair)', 'Georgia', 'serif'],
+        arabic: ['var(--font-cairo)', 'system-ui', 'sans-serif'],
+      },
+      borderRadius: {
+        'moroccan': '0.75rem',
+      },
+      boxShadow: {
+        'moroccan': '0 4px 20px rgba(238, 117, 29, 0.1)',
+        'moroccan-lg': '0 10px 40px rgba(238, 117, 29, 0.15)',
+      },
+    },
+  },
+  plugins: [
+    require('@tailwindcss/forms'),
+    require('@tailwindcss/typography'),
+    require('@tailwindcss/aspect-ratio'),
+  ],
+} satisfies Config;
